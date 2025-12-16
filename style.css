@@ -1,0 +1,332 @@
+:root{
+    --pink:#ff4f9a;
+    --black:#0b0b0b;
+    --white:#ffffff;
+    --gray:#bbb;
+}
+
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    padding-top: 230px; /* prostor pro fixed header + nav */
+}
+
+a{
+    color: var(--pink);
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+/* ===== HEADER ===== */
+.main-header{
+    height:160px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(270deg, #000, #2b0016, #ff4f9a);
+    background-size: 600% 600%;
+    animation: gradientShift 15s ease infinite;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    text-align: center;
+}
+
+@keyframes gradientShift{
+    0% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+}
+
+.main-header h1{
+    color: var(--pink);
+    font-size:3rem;
+    text-shadow:0 0 10px #ff4f9a;
+}
+
+/* ===== AUTH LINKS ===== */
+.auth-links {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 0.95rem;
+    color: var(--white);
+}
+
+.auth-links a {
+    color: var(--pink);
+    font-weight: bold;
+    margin-left: 10px;
+    transition: 0.2s;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+    transform: scale(1.05);
+}
+
+/* ===== NAVIGATION ===== */
+nav{
+    background: rgba(11,11,11,0.95);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:15px;
+    position: fixed;
+    top:160px;
+    left:0;
+    width:100%;
+    z-index: 999;
+}
+
+nav a{
+    color:white;
+    font-weight:600;
+    transition: 0.2s;
+}
+
+nav a:hover{
+    color: var(--pink);
+    transform: scale(1.05);
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:60px 10%;
+    background: rgba(11,11,11,0.85);
+    border-radius: 15px;
+    margin: 20px auto;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+    from { opacity:0; transform: translateY(20px);}
+    to { opacity:1; transform: translateY(0);}
+}
+
+h2{
+    color: var(--pink);
+    margin-bottom:20px;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    background: var(--pink);
+    left:0;
+    bottom:-5px;
+    transition: width 0.3s ease;
+}
+
+h2:hover::after{
+    width:100%;
+}
+
+/* ===== BOXES ===== */
+.box, .staff, .grid div, #myClasses li{
+    background: rgba(11,11,11,0.85);
+    padding:25px;
+    border-radius:15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: var(--white);
+}
+
+.box:hover, .staff:hover, .grid div:hover{
+    transform: translateY(-5px) scale(1.02);
+    box-shadow:0 10px 20px rgba(255,79,154,0.5);
+}
+
+.box p, section p{
+    margin-bottom: 15px;
+}
+
+/* ===== LESSON BLOCKS ===== */
+.lesson{
+    margin-bottom: 20px;
+}
+
+.lesson p{
+    margin-bottom: 10px;
+    color: #ffb3d1;
+}
+
+/* ===== GRID ===== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* ===== BUTTON ===== */
+button{
+    background: linear-gradient(135deg, #ff4f9a, #ff77b0);
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+    box-shadow:0 5px 15px rgba(255,79,154,0.4);
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+    box-shadow:0 10px 25px rgba(255,79,154,0.6);
+}
+
+/* ===== POPUP FORM ===== */
+.popup-form{
+    display:none;
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    background: rgba(11,11,11,0.95);
+    padding:30px;
+    border-radius:15px;
+    z-index:200;
+    box-shadow: 0 10px 25px rgba(255,79,154,0.7);
+    width: 90%;
+    max-width: 350px;
+}
+
+.popup-form h3{
+    color: var(--pink);
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.popup-form label{
+    display:block;
+    margin-top:10px;
+    margin-bottom:5px;
+    font-weight:bold;
+    color: var(--pink);
+}
+
+.popup-form input{
+    width:100%;
+    padding:8px;
+    border-radius:8px;
+    border:none;
+    margin-bottom:10px;
+}
+
+/* ===== CONTACT FORM ===== */
+#contactForm label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+    color: var(--pink);
+}
+
+#contactForm input, #contactForm textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-bottom:10px;
+    background: rgba(11,11,11,0.85);
+    color: var(--white);
+    font-size:1rem;
+}
+
+#contactForm input::placeholder, 
+#contactForm textarea::placeholder{
+    color: #bbb;
+}
+
+/* ===== RESERVATIONS LIST ===== */
+.reservations-list{
+    list-style:none;
+    padding:0;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:25px;
+    background: rgba(11,11,11,0.95);
+}
+
+footer a{
+    color: #ff77b0;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+
+/* ===== GALLERY ===== */
+.gallery-item {
+  background: rgba(11,11,11,0.85);
+  padding: 10px;
+  border-radius: 15px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* ===== TEAM ===== */
+.staff img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    body{
+        padding-top: 260px;
+    }
+
+    nav{
+        flex-direction: column;
+    }
+
+    .main-header h1{
+        font-size:2.2rem;
+    }
+
+    section{
+        padding:40px 5%;
+    }
+
+    .auth-links {
+        position: static;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    
+}

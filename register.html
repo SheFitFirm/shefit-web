@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrace | SheFit</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Hezké inputy a tlačítka přímo pro registraci */
+        .box form input[type="text"],
+        .box form input[type="email"],
+        .box form input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255,79,154,0.35);
+            background: rgba(11,11,11,0.75);
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            transition: border 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .box form input::placeholder {
+            color: #bbb;
+        }
+
+        .box form input:focus {
+            outline: none;
+            border-color: #ff4f9a;
+            background: rgba(11,11,11,0.9);
+            box-shadow: 0 0 0 3px rgba(255,79,154,0.25);
+        }
+
+        .box form input:hover {
+            border-color: rgba(255,79,154,0.6);
+        }
+
+        .box form button {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff4f9a, #ff77b0);
+            color: white;
+            border: none;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255,79,154,0.4);
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .box form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,79,154,0.6);
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <h1>SheFit</h1>
+    <div class="auth-links">
+        <a href="login.html">Přihlásit</a> | 
+        <a href="register.html">Zaregistrovat</a>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Domů</a>
+    <a href="about.html">O nás</a>
+    <a href="team.html">Tým</a>
+    <a href="gallery.html">Fotogalerie</a>
+    <a href="schedule.html">Lekce</a>
+    <a href="prices.html">Ceník</a>
+    <a href="account.html">Tvůj účet</a>
+</nav>
+
+<section>
+    <h2>Registrace</h2>
+
+    <div class="box" style="max-width:420px; margin:auto;">
+        <form onsubmit="register(event)">
+            <label for="name">Jméno</label>
+            <input type="text" id="name" required placeholder="Vaše jméno">
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" required placeholder="vas@email.cz">
+
+            <label for="password">Heslo</label>
+            <input type="password" id="password" required placeholder="••••••••">
+
+            <label for="password2">Heslo znovu</label>
+            <input type="password" id="password2" required placeholder="••••••••">
+
+            <button type="submit">
+                Zaregistrovat se
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top:15px; font-size:0.9rem;">
+            Už máš účet?
+            <a href="login.html">Přihlas se</a>
+        </p>
+    </div>
+</section>
+
+<footer>
+© 2025 SheFit | 📍Ostrava | 
+<a href="mailto:shefitfirm@gmail.com">shefitfirm@gmail.com</a> |
+<a href="contact.html">Kontakt</a> |
+<a href="https://www.instagram.com/_shefit__fitness" target="_blank">Instagram</a>
+</footer>
+
+<script>
+function register(e){
+    e.preventDefault();
+
+    const pass = document.getElementById("password").value;
+    const pass2 = document.getElementById("password2").value;
+
+    if(pass !== pass2){
+        alert("Hesla se neshodují!");
+        return;
+    }
+
+    alert("Registrace úspěšná (demo verze 🙂)");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
