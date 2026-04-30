@@ -4,16 +4,150 @@
 <meta charset="UTF-8">
 <title>Účet | SheFit</title>
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<style>
+    .account-header-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 28px;
+        background: rgba(255,79,154,0.08);
+        border: 1px solid rgba(255,79,154,0.25);
+        border-radius: 18px;
+        margin-bottom: 30px;
+    }
+
+    .account-avatar {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff4f9a, #ff77b0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+    }
+
+    .account-meta p {
+        margin: 4px 0;
+        font-size: 0.92rem;
+        color: #ccc;
+    }
+
+    .account-meta strong {
+        color: #fff;
+    }
+
+    .account-name {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+    }
+
+    .logout-btn {
+        background: rgba(255,79,154,0.12);
+        border: 1.5px solid rgba(255,79,154,0.4);
+        color: #ff77b0;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        margin-left: auto;
+        transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+        background: rgba(255,79,154,0.25);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #ff77b0;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 16px;
+    }
+
+    .clear-btn {
+        background: rgba(255,79,154,0.1);
+        border: 1.5px solid rgba(255,79,154,0.35);
+        color: #ff77b0;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        margin-top: 16px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .clear-btn:hover {
+        background: rgba(255,79,154,0.22);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .reservation-text { flex: 1; }
+
+    .remove-class-btn {
+        background: none;
+        border: 1px solid rgba(255,79,154,0.35);
+        color: #ff77b0;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        cursor: pointer;
+        box-shadow: none;
+        transition: background 0.2s;
+    }
+
+    .remove-class-btn:hover {
+        background: rgba(255,79,154,0.2);
+        transform: none;
+        box-shadow: none;
+    }
+
+    #myClasses li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        background: rgba(255,79,154,0.06);
+        border: 1px solid rgba(255,79,154,0.15);
+    }
+
+    #myClasses li:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .empty-reservation {
+        color: #888;
+        font-size: 0.95rem;
+        text-align: center;
+        padding: 30px !important;
+        border: 1px dashed rgba(255,79,154,0.2) !important;
+        background: transparent !important;
+    }
+
+    .not-logged-box {
+        text-align: center;
+        padding: 50px 30px;
+    }
+
+    .not-logged-box p { color: #aaa; margin-bottom: 20px; }
+</style>
 </head>
 <body>
 
 <header class="main-header">
   <h1>SheFit</h1>
-  <div class="auth-links">
-    <a href="login.html">Přihlásit</a> | 
-    <a href="register.html">Zaregistrovat</a>
-  </div>
+  <div class="auth-links" id="authLinks"></div>
 </header>
 
 <nav>
@@ -28,10 +162,9 @@
 
 <section>
   <h2>Tvůj účet</h2>
-  <div class="box">
-    <p>Seznam vašich rezervovaných lekcí:</p>
-    <ul id="myClasses" class="reservations-list"></ul>
-    <button class="clear-btn" onclick="clearReservations()">Zrušit všechny lekce</button>
+
+  <div id="accountContent">
+    <!-- Rendered by JS -->
   </div>
 </section>
 
@@ -40,5 +173,44 @@
 <a href="contact.html">Kontakt</a> | <a href="https://www.instagram.com/_shefit__fitness" target="_blank">Instagram</a>
 </footer>
 
+<script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const user = getCurrentUser();
+    const container = document.getElementById("accountContent");
+
+    if (!user) {
+        container.innerHTML = `
+            <div class="box not-logged-box">
+                <p>Pro zobrazení účtu se prosím přihlaste.</p>
+                <button onclick="window.location.href='login.html'">Přihlásit se</button>
+                <span style="display:inline-block; width:12px;"></span>
+                <button onclick="window.location.href='register.html'" style="background:rgba(255,79,154,0.12); border:1.5px solid rgba(255,79,154,0.4); color:#ff77b0; box-shadow:none;">Zaregistrovat se</button>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="box">
+            <div class="account-header-card">
+                <div class="account-avatar">🏋️</div>
+                <div class="account-meta">
+                    <div class="account-name">${escapeHtml(user.name)}</div>
+                    <p><strong>E-mail:</strong> ${escapeHtml(user.email)}</p>
+                    <p><strong>Člen od:</strong> ${new Date(user.createdAt).toLocaleDateString("cs-CZ")}</p>
+                </div>
+                <button class="logout-btn" onclick="logout()">Odhlásit se</button>
+            </div>
+
+            <div class="section-title">Moje rezervace</div>
+            <ul id="myClasses" class="reservations-list"></ul>
+            <button class="clear-btn" onclick="clearReservations()">Zrušit všechny rezervace</button>
+        </div>
+    `;
+
+    render();
+});
+</script>
 </body>
 </html>

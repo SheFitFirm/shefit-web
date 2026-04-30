@@ -5,53 +5,128 @@
     <title>Registrace | SheFit</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Hezké inputy a tlačítka přímo pro registraci */
-        .box form input[type="text"],
-        .box form input[type="email"],
-        .box form input[type="password"] {
+        .form-card {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .form-card input[type="text"],
+        .form-card input[type="email"],
+        .form-card input[type="password"] {
             width: 100%;
-            padding: 12px 14px;
+            padding: 13px 16px;
             border-radius: 14px;
-            border: 1.5px solid rgba(255,79,154,0.35);
-            background: rgba(11,11,11,0.75);
+            border: 1.5px solid rgba(255,79,154,0.3);
+            background: rgba(255,255,255,0.04);
             color: #fff;
             font-size: 1rem;
-            margin-bottom: 12px;
-            transition: border 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-        }
-
-        .box form input::placeholder {
-            color: #bbb;
-        }
-
-        .box form input:focus {
+            margin-bottom: 14px;
+            transition: border 0.25s, box-shadow 0.25s, background 0.25s;
             outline: none;
+        }
+
+        .form-card input::placeholder { color: #888; }
+
+        .form-card input:focus {
             border-color: #ff4f9a;
-            background: rgba(11,11,11,0.9);
-            box-shadow: 0 0 0 3px rgba(255,79,154,0.25);
+            background: rgba(255,79,154,0.06);
+            box-shadow: 0 0 0 3px rgba(255,79,154,0.18);
         }
 
-        .box form input:hover {
-            border-color: rgba(255,79,154,0.6);
+        .form-card label.field-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ff77b0;
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
         }
 
-        .box form button {
-            margin-top: 20px;
-            padding: 14px;
-            border-radius: 14px;
-            font-weight: bold;
+        .field { margin-bottom: 6px; }
+
+        /* GDPR checkbox row */
+        .gdpr-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 18px 0 4px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255,79,154,0.25);
+            background: rgba(255,79,154,0.05);
             cursor: pointer;
+        }
+
+        .gdpr-row input[type="checkbox"] {
+            width: 20px !important;
+            height: 20px;
+            min-width: 20px;
+            accent-color: #ff4f9a;
+            margin: 2px 0 0 0;
+            cursor: pointer;
+            padding: 0 !important;
+            border-radius: 4px !important;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .gdpr-row .gdpr-text {
+            font-size: 0.88rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .gdpr-row .gdpr-text a {
+            color: #ff77b0;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
             background: linear-gradient(135deg, #ff4f9a, #ff77b0);
             color: white;
             border: none;
-            width: 100%;
-            box-shadow: 0 5px 15px rgba(255,79,154,0.4);
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255,79,154,0.4);
             transition: transform 0.2s, box-shadow 0.3s;
         }
 
-        .box form button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(255,79,154,0.6);
+        .submit-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(255,79,154,0.55);
+        }
+
+        .form-foot {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.88rem;
+            color: #aaa;
+        }
+
+        .form-foot a { color: #ff77b0; font-weight: 600; }
+
+        .password-strength {
+            height: 4px;
+            border-radius: 4px;
+            margin-top: -10px;
+            margin-bottom: 14px;
+            background: rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
         }
     </style>
 </head>
@@ -59,10 +134,7 @@
 
 <header class="main-header">
     <h1>SheFit</h1>
-    <div class="auth-links">
-        <a href="login.html">Přihlásit</a> | 
-        <a href="register.html">Zaregistrovat</a>
-    </div>
+    <div class="auth-links" id="authLinks"></div>
 </header>
 
 <nav>
@@ -77,56 +149,69 @@
 
 <section>
     <h2>Registrace</h2>
+    <div class="box form-card">
+        <form onsubmit="register(event)" novalidate>
 
-    <div class="box" style="max-width:420px; margin:auto;">
-        <form onsubmit="register(event)">
-            <label for="name">Jméno</label>
-            <input type="text" id="name" required placeholder="Vaše jméno">
+            <div class="field">
+                <label class="field-label" for="name">Jméno</label>
+                <input type="text" id="name" required placeholder="Vaše jméno" autocomplete="name">
+            </div>
 
-            <label for="email">E-mail</label>
-            <input type="email" id="email" required placeholder="vas@email.cz">
+            <div class="field">
+                <label class="field-label" for="email">E-mail</label>
+                <input type="email" id="email" required placeholder="vas@email.cz" autocomplete="email">
+            </div>
 
-            <label for="password">Heslo</label>
-            <input type="password" id="password" required placeholder="••••••••">
+            <div class="field">
+                <label class="field-label" for="password">Heslo</label>
+                <input type="password" id="password" required placeholder="Minimálně 6 znaků" autocomplete="new-password" oninput="checkStrength(this.value)">
+                <div class="password-strength"><div class="password-strength-bar" id="strengthBar"></div></div>
+            </div>
 
-            <label for="password2">Heslo znovu</label>
-            <input type="password" id="password2" required placeholder="••••••••">
+            <div class="field">
+                <label class="field-label" for="password2">Heslo znovu</label>
+                <input type="password" id="password2" required placeholder="••••••••" autocomplete="new-password">
+            </div>
 
-            <button type="submit">
-                Zaregistrovat se
-            </button>
+            <!-- GDPR -->
+            <label class="gdpr-row" for="gdpr">
+                <input type="checkbox" id="gdpr">
+                <span class="gdpr-text">
+                    Souhlasím se <a href="#" onclick="return false;">zpracováním osobních údajů</a> dle GDPR. 
+                    Vaše údaje používáme výhradně pro správu vašeho účtu a rezervací v SheFit.
+                </span>
+            </label>
+
+            <button type="submit" class="submit-btn">Zaregistrovat se →</button>
         </form>
 
-        <p style="text-align:center; margin-top:15px; font-size:0.9rem;">
-            Už máš účet?
-            <a href="login.html">Přihlas se</a>
-        </p>
+        <p class="form-foot">Už máš účet? <a href="login.html">Přihlas se</a></p>
     </div>
 </section>
 
 <footer>
-© 2025 SheFit | 📍Ostrava | 
+© 2025 SheFit | 📍Ostrava |
 <a href="mailto:shefitfirm@gmail.com">shefitfirm@gmail.com</a> |
 <a href="contact.html">Kontakt</a> |
 <a href="https://www.instagram.com/_shefit__fitness" target="_blank">Instagram</a>
 </footer>
 
+<script src="script.js" defer></script>
 <script>
-function register(e){
-    e.preventDefault();
-
-    const pass = document.getElementById("password").value;
-    const pass2 = document.getElementById("password2").value;
-
-    if(pass !== pass2){
-        alert("Hesla se neshodují!");
-        return;
-    }
-
-    alert("Registrace úspěšná (demo verze 🙂)");
-    window.location.href = "login.html";
+function checkStrength(val) {
+    const bar = document.getElementById("strengthBar");
+    if (!bar) return;
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 10) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const pct = (score / 5) * 100;
+    const colors = ["#ff4f4f","#ff874f","#ffd04f","#a3e04f","#4fdd7c"];
+    bar.style.width = pct + "%";
+    bar.style.background = colors[score - 1] || "transparent";
 }
 </script>
-
 </body>
 </html>

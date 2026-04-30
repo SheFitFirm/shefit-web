@@ -4,16 +4,12 @@
 <meta charset="UTF-8">
 <title>Lekce | SheFit</title>
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="main-header">
   <h1>SheFit</h1>
-  <div class="auth-links">
-    <a href="login.html">Přihlásit</a> | 
-    <a href="register.html">Zaregistrovat</a>
-  </div>
+  <div class="auth-links" id="authLinks"></div>
 </header>
 
 <nav>
@@ -27,53 +23,14 @@
 </nav>
 
 <section>
-  <h2>Rozvrh lekcí</h2>
+  <h2>Pronájem místnosti</h2>
   <div class="box">
-    <p>Vyberte lekci a rezervujte si místo:</p>
-
+    <p>Máte zájem o pronájem našeho prostoru pro vaše vlastní lekce, workshopy nebo soukromé akce? Kontaktujte nás a domluvíme termín přímo pro vás.</p>
     <div class="lesson">
-      <p><strong>Pilates</strong> – Pondělí, Středa 18:00 – 19:00</p>
-      <button onclick="openBookingForm('Pilates')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Jóga</strong> – Úterý, Čtvrtek 17:00 – 18:00</p>
-      <button onclick="openBookingForm('Jóga')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Těhotenské cvičení</strong> – Pondělí, Pátek 10:00 – 11:00</p>
-      <button onclick="openBookingForm('Těhotenské cvičení')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Taneční hodiny</strong> – Středa, Pátek 19:00 – 20:00</p>
-      <button onclick="openBookingForm('Taneční hodiny')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Tabata</strong> – Úterý, Čtvrtek 18:00 – 18:45</p>
-      <button onclick="openBookingForm('Tabata')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Jóga se štěňátky</strong> – Sobota 14:00 – 15:00</p>
-      <p>Podporujeme útulky – psi z útulku přítomni!</p>
-      <button onclick="openBookingForm('Jóga se štěňátky')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Jumping</strong> – Pondělí, Středa 19:30 – 20:15</p>
-      <button onclick="openBookingForm('Jumping')">Rezervovat</button>
-    </div>
-    <div class="lesson">
-      <p><strong>Pronájem místnosti</strong> – po domluvě, kontaktujte nás</p>
+      <p><strong>Pronájem místnosti</strong> – po domluvě</p>
+      <p>Prostorná místnost plně vybavená pro skupinové lekce, workshopy nebo soukromé akce.</p>
       <button onclick="window.location.href='contact.html'">Rezervovat pronájem</button>
     </div>
-  </div>
-
-  <div id="bookingForm" class="popup-form">
-    <h3 id="selectedLesson">Rezervace lekce</h3>
-    <label for="date">Datum:</label>
-    <input type="date" id="date" required>
-    <label for="time">Čas:</label>
-    <input type="time" id="time" required>
-    <button onclick="submitBooking()">Potvrdit rezervaci</button>
-    <button onclick="closeBookingForm()">Zrušit</button>
   </div>
 </section>
 
@@ -81,6 +38,6 @@
 © 2025 SheFit | 📍Ostrava | <a href="mailto:shefitfirm@gmail.com">shefitfirm@gmail.com</a> | 
 <a href="contact.html">Kontakt</a> | <a href="https://www.instagram.com/_shefit__fitness" target="_blank">Instagram</a>
 </footer>
-
+<script src="script.js" defer></script>
 </body>
 </html>
